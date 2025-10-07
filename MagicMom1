@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قصه‌گوی کودک من</title>
+
+<!-- کیت توسعه ایتا -->
+<script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
+
+<style>
+body {
+  font-family: "Vazir", sans-serif;
+  text-align: center;
+  background: linear-gradient(to bottom right, #ffe4f2, #dff6ff);
+  padding: 40px;
+  direction: rtl;
+}
+h1 {
+  color: #ff4081;
+}
+button {
+  background-color: #ffca28;
+  border: none;
+  border-radius: 20px;
+  padding: 12px 24px;
+  margin: 10px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover {
+  background-color: #ffd54f;
+}
+#story-box {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  margin-top: 20px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  font-size: 18px;
+  line-height: 1.8;
+}
+audio {
+  margin-top: 10px;
+  width: 80%;
+}
+</style>
+</head>
+
+<body>
+<h1>🎶 قصه‌گوی کودک من 🎶</h1>
+<p>روی دکمه زیر بزن تا قصه امروز رو بشنوی!</p>
+
+<button onclick="playStory()">🎧 بشنو قصه امروز</button>
+<button onclick="nextStory()">📖 داستان بعدی</button>
+
+<div id="story-box"></div>
+
+<script>
+// داستان‌ها و فایل صوتی نمونه
+const stories = [
+  {
+    text: "روزی روزگاری، در جنگلی سبز و زیبا، خرگوش کوچولویی زندگی می‌کرد که همیشه دیر از خواب بیدار می‌شد...",
+    audio: "https://example.com/audio/story1.mp3"
+  },
+  {
+    text: "در دل دریا، ماهی کوچکی بود که آرزو داشت روزی پرواز کند و آسمان را ببیند...",
+    audio: "https://example.com/audio/story2.mp3"
+  },
+  {
+    text: "در دهکده‌ای دور، دختری به نام نرگس هر روز به باغ گل‌ها می‌رفت و با پروانه‌ها حرف می‌زد...",
+    audio: "https://example.com/audio/story3.mp3"
+  }
+];
+
+let current = 0;
+
+function playStory() {
+  showStory(current);
+}
+
+function nextStory() {
+  current = (current + 1) % stories.length;
+  showStory(current);
+}
+
+function showStory(index) {
+  const story = stories[index];
+  document.getElementById("story-box").innerHTML = `
+    <p>${story.text}</p>
+    <audio controls src="${story.audio}"></audio>
+  `;
+}
+</script>
+</body>
+</html>
